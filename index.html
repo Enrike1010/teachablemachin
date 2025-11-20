@@ -1,0 +1,69 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Proyecto con 3 Modelos Teachable Machine</title>
+
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@latest"></script>
+
+    <!-- Teachable Machine Image -->
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
+    <!-- Teachable Machine Pose -->
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8.6/dist/teachablemachine-pose.min.js"></script>
+
+    <!-- Speech Commands -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/speech-commands@0.4.0/dist/speech-commands.min.js"></script>
+
+    <!-- Estilos -->
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 25px; background: #f0f2f5; color: #333; }
+        h1 { text-align: center; color: #9bd219; margin-bottom: 50px; }
+        h2 { color: #1976D2; margin-top: 20px; }
+        button { padding: 10px 18px; background: #d21919; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; transition: background 0.3s, transform 0.2s; }
+        button:hover { background: #0F5FAA; transform: scale(1.05); }
+        .modelo-container { display: flex; flex-direction: column; align-items: center; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.15); margin-bottom: 40px; transition: transform 0.3s; }
+        .modelo-container:hover { transform: translateY(-5px); }
+        video { border: 2px solid #444; border-radius: 15px; margin-top: 15px; max-width: 100%; }
+        .barra { width: 300px; height: 28px; background-color: #ddd; border-radius: 14px; overflow: hidden; margin-top: 12px; }
+        .barra-inner { height: 100%; width: 0%; border-radius: 14px; text-align: right; color: white; font-weight: bold; line-height: 28px; padding-right: 12px; transition: width 0.5s ease-in-out, background-color 0.5s ease; }
+        #resultado1, #resultado2, #resultado3 { font-size: 20px; margin-top: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<h1>Proyecto con 3 Modelos Teachable Machine</h1>
+
+<!-- Modelo 1 -->
+<div class="modelo-container">
+    <h2>Modelo 1 (Webcam)</h2>
+    <button onclick="iniciarModelo1()">Iniciar Modelo 1</button>
+    <video id="webcam1" autoplay playsinline width="300"></video>
+    <p id="resultado1">Esperando detección...</p>
+    <div class="barra"><div class="barra-inner" id="barra-inner1"></div></div>
+</div>
+
+<!-- Modelo 2 -->
+<div class="modelo-container">
+    <h2>Modelo 2 (Micrófono)</h2>
+    <button onclick="iniciarModelo2()">Activar Micrófono</button>
+    <button onclick="detenerModelo2()">Detener Micrófono</button>
+    <p id="resultado2">Esperando sonido...</p>
+</div>
+
+<!-- Modelo 3 -->
+<div class="modelo-container">
+    <h2>Modelo 3 (Pose)</h2>
+    <button onclick="iniciarModelo3()">Iniciar Modelo 3</button>
+    <video id="webcam3" autoplay playsinline width="300"></video>
+    <p id="resultado3">Esperando detección...</p>
+    <div class="barra"><div class="barra-inner" id="barra-inner3"></div></div>
+</div>
+
+<!-- App JS -->
+<script src="app.js"></script>
+
+</body>
+</html>
